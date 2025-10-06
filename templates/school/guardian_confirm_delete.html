@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Guardian - {{ guardian.first_name }} {{ guardian.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <!-- Page Header -->
+            <div class="text-center mb-4">
+                <h2 class="text-danger fw-bold">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Confirm Deletion
+                </h2>
+                <p class="text-muted mb-0">This action cannot be undone</p>
+            </div>
+
+            <!-- Confirmation Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white p-4" style="background: linear-gradient(135deg, #dc3545, #c82333);">
+                    <h4 class="card-title mb-0 fw-bold text-center">
+                        <i class="fas fa-trash-alt me-2"></i>Delete Guardian
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Guardian Information -->
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                             style="width: 80px; height: 80px; background: linear-gradient(135deg, #dc3545, #c82333);">
+                            {% if guardian.relation == 'father' %}
+                                <i class="fas fa-male fa-2x text-white"></i>
+                            {% elif guardian.relation == 'mother' %}
+                                <i class="fas fa-female fa-2x text-white"></i>
+                            {% else %}
+                                <i class="fas fa-user fa-2x text-white"></i>
+                            {% endif %}
+                        </div>
+                        <h4 class="fw-bold text-dark">{{ guardian.first_name }} {{ guardian.last_name }}</h4>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-heart me-1"></i>{{ guardian.get_relation_display|default:"Guardian" }}
+                        </p>
+                    </div>
+
+                    <!-- Warning Message -->
+                    <div class="alert alert-danger border-0 mb-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-exclamation-triangle fa-lg me-3 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold mb-2">Warning!</h6>
+                                <p class="mb-2">You are about to permanently delete this guardian record. This action will:</p>
+                                <ul class="mb-0">
+                                    <li>Remove all guardian information</li>
+                                    <li>Disconnect this guardian from associated students</li>
+                                    <li>Cannot be reversed once completed</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guardian Details Summary -->
+                    <div class="bg-light rounded p-3 mb-4">
+                        <h6 class="fw-bold text-dark mb-2">Guardian Details:</h6>
+                        <div class="row text-sm">
+                            <div class="col-6">
+                                <strong>Name:</strong><br>
+                                <span class="text-muted">{{ guardian.first_name }} {{ guardian.last_name }}</span>
+                            </div>
+                            <div class="col-6">
+                                <strong>Phone:</strong><br>
+                                <span class="text-muted">{{ guardian.phone }}</span>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <strong>Email:</strong><br>
+                                <span class="text-muted">{{ guardian.email|default:"Not provided" }}</span>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <strong>Students:</strong><br>
+                                <span class="text-muted">{{ guardian.student_set.count }} associated</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Associated Students Warning -->
+                    {% if guardian.student_set.exists %}
+                    <div class="alert alert-warning border-0 mb-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-users fa-lg me-3 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold mb-2">Associated Students</h6>
+                                <p class="mb-2">This guardian is associated with the following students:</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for student in guardian.student_set.all %}
+                                        <span class="badge bg-primary px-2 py-1">{{ student.first_name }} {{ student.last_name }}</span>
+                                    {% endfor %}
+                                </div>
+                                <small class="text-muted mt-2 d-block">These students will no longer have this guardian record after deletion.</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Confirmation Form -->
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex gap-3 justify-content-center">
+                            <a href="{% url 'guardian_detail' guardian.pk %}" class="btn btn-outline-secondary btn-lg px-4">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger btn-lg px-4">
+                                <i class="fas fa-trash-alt me-2"></i>Yes, Delete Guardian
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Alternative Actions -->
+            <div class="text-center mt-4">
+                <p class="text-muted mb-2">Instead of deleting, you might want to:</p>
+                <div class="d-flex gap-2 justify-content-center flex-wrap">
+                    <a href="{% url 'guardian_update' guardian.pk %}" class="btn btn-outline-warning btn-sm">
+                        <i class="fas fa-edit me-1"></i>Edit Information
+                    </a>
+                    <a href="{% url 'guardian_list' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-list me-1"></i>View All Guardians
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn {
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+    
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .alert {
+        border-radius: 0.5rem;
+    }
+    
+    .badge {
+        font-size: 0.75rem;
+    }
+    
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+</style>
+{% endblock %}

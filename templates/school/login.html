@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Login - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="row w-100 justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+                    <div class="mb-3">
+                        <i class="fas fa-graduation-cap fa-3x text-white"></i>
+                    </div>
+                    <h3 class="text-white mb-0 fw-bold">School Management</h3>
+                    <p class="text-light mb-0">System Login</p>
+                </div>
+                
+                <div class="card-body p-5">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Username Field -->
+                        <div class="mb-4">
+                            <label for="{{ form.username.id_for_label }}" class="form-label fw-semibold" style="color: #2c3e50;">
+                                <i class="fas fa-user me-2"></i>Username
+                            </label>
+                            {{ form.username.as_widget }}
+                            {% if form.username.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.username.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div class="mb-4">
+                            <label for="{{ form.password.id_for_label }}" class="form-label fw-semibold" style="color: #2c3e50;">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                            {{ form.password.as_widget }}
+                            {% if form.password.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.password.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-md fw-semibold" style="background-color: #2c3e50; color: white; border: none;">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </button>
+                        </div>
+                        
+                        <!-- Non-field errors -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+                    </form>
+                </div>
+                
+                <div class="card-footer text-center py-3" style="background-color: #f8f9fa;">
+                    <p class="mb-2 text-muted">
+                        Don't have an account? 
+                        <a href="{% url 'signup' %}" class="text-decoration-none fw-semibold" style="color: #2c3e50;">
+                            <i class="fas fa-user-plus me-1"></i>Sign up here
+                        </a>
+                    </p>
+                    <p class="mb-0 text-muted">
+                        Or 
+                        <a href="{% url 'guest_login' %}" class="text-decoration-none fw-semibold" style="color: #27ae60;">
+                            <i class="fas fa-user-friends me-1"></i>Login as Guest
+                        </a>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Additional Info -->
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Secure access to your school management portal
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+        font-size: 16px;
+    }
+    
+    .form-control:focus {
+        border-color: #2c3e50;
+        box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.15);
+    }
+    
+    .btn:hover {
+        background-color: #34495e !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        border: none;
+    }
+    
+    .card-footer {
+        border: none;
+    }
+    
+    /* Remove default form spacing */
+    .form-control, .form-select, .form-check-input {
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}

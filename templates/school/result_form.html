@@ -1,0 +1,386 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Result - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Page Header -->
+            <div class="text-center mb-4">
+                <h2 class="text-dark fw-bold">
+                    <i class="fas fa-chart-line me-2" style="color: var(--primary-dark);"></i>
+                    Add Exam Result
+                </h2>
+                <p class="text-muted">Record student performance for exam</p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white p-4" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Result Information
+                        {% if exam %}
+                            <span class="badge bg-light text-dark ms-2">{{ exam.name }}</span>
+                        {% endif %}
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    {% if exam %}
+                        <!-- Exam Info Section -->
+                        <div class="alert alert-info border-0 mb-4" style="background: linear-gradient(135deg, #d1ecf1, #bee5eb);">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h6 class="alert-heading mb-2">
+                                        <i class="fas fa-info-circle me-2"></i>Exam Details
+                                    </h6>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <strong>Course:</strong> {{ exam.Course.title }}<br>
+                                            <strong>Date:</strong> {{ exam.date|date:"M d, Y" }}
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <strong>Exam:</strong> {{ exam.name }}<br>
+                                            <strong>Enrolled Students:</strong> {{ enrolled_students_count|default:0 }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <span class="badge bg-primary px-3 py-2 fs-6">Exam</span>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Display form errors -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger border-0 mb-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <div>
+                                        <h6 class="alert-heading mb-1">Validation Error</h6>
+                                        {% for error in form.non_field_errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="row">
+                            <!-- Student Selection -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-user me-2 text-primary"></i>Student
+                                </label>
+                                {{ form.student }}
+                                {% if form.student.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.student.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Exam Selection or Display -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-file-alt me-2 text-success"></i>Exam
+                                </label>
+                                {% if exam %}
+                                    <!-- Hidden field for exam -->
+                                    {{ form.exam }}
+                                    <!-- Display exam info -->
+                                    <div class="form-control-plaintext bg-light border rounded p-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-clipboard-list me-2 text-success"></i>
+                                            <div>
+                                                <div class="fw-semibold text-dark">{{ exam.name }}</div>
+                                                <small class="text-muted">{{ exam.Course.title }} • {{ exam.date|date:"M d, Y" }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <!-- Regular select field when no exam is pre-selected -->
+                                    {{ form.exam }}
+                                    {% if form.exam.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.exam.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Marks Obtained -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-percentage me-2 text-warning"></i>Marks Obtained
+                                </label>
+                                {{ form.marks_obtained }}
+                                {% if form.marks_obtained.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.marks_obtained.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Enter the marks obtained by the student
+                                </div>
+                            </div>
+
+                            <!-- Total Marks -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-trophy me-2 text-primary"></i>Total Marks
+                                </label>
+                                {{ form.total_marks }}
+                                {% if form.total_marks.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.total_marks.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Enter the total marks for this exam
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Grade (if exists in form) -->
+                            {% if form.grade %}
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-award me-2 text-info"></i>Grade
+                                </label>
+                                {{ form.grade }}
+                                {% if form.grade.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.grade.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Optional: Select grade or it will be auto-calculated
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Remarks/Comments -->
+                        {% if form.remarks %}
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-dark">
+                                <i class="fas fa-comment me-2 text-secondary"></i>Remarks
+                            </label>
+                            {{ form.remarks }}
+                            {% if form.remarks.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.remarks.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Optional comments about the student's performance
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Action Buttons -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <a href="{% url 'result_list' %}" class="btn btn-outline-secondary btn-lg px-4">
+                                        <i class="fas fa-arrow-left me-2"></i>Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-primary btn-lg px-4" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark)); border: none;">
+                                        <i class="fas fa-save me-2"></i>Save Result
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Quick Guidelines -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--success-color), #20c997);">
+                    <h6 class="card-title text-white mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Guidelines
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Verify student and exam details carefully
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Ensure marks are within the exam's total marks
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Add meaningful remarks if applicable
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Double-check all information before saving
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary-dark);
+        box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.25);
+    }
+    
+    .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 12px 24px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+    
+    .card {
+        border-radius: 12px;
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .form-label {
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+    
+    .alert {
+        border-radius: 10px;
+    }
+</style>
+
+<script>
+    // Auto-calculate percentage and suggest grade
+    document.addEventListener('DOMContentLoaded', function() {
+        const marksObtainedInput = document.querySelector('input[name="marks_obtained"]');
+        const totalMarksInput = document.querySelector('input[name="total_marks"]');
+        const gradeSelect = document.querySelector('select[name="grade"]');
+        
+        function calculatePercentageAndGrade() {
+            const marksObtained = parseFloat(marksObtainedInput.value) || 0;
+            const totalMarks = parseFloat(totalMarksInput.value) || 0;
+            
+            if (totalMarks > 0 && marksObtained >= 0) {
+                const percentage = (marksObtained / totalMarks) * 100;
+                
+                // Show percentage in a tooltip or helper text
+                let helpText = `Percentage: ${percentage.toFixed(1)}%`;
+                
+                // Auto-suggest grade if grade field exists and is empty
+                if (gradeSelect && !gradeSelect.value) {
+                    let suggestedGrade = '';
+                    if (percentage >= 90) suggestedGrade = 'A+';
+                    else if (percentage >= 80) suggestedGrade = 'A';
+                    else if (percentage >= 70) suggestedGrade = 'B+';
+                    else if (percentage >= 60) suggestedGrade = 'B';
+                    else if (percentage >= 50) suggestedGrade = 'C';
+                    else suggestedGrade = 'F';
+                    
+                    helpText += ` (Suggested Grade: ${suggestedGrade})`;
+                }
+                
+                // Update help text
+                let existingHelp = marksObtainedInput.parentElement.querySelector('.percentage-help');
+                if (!existingHelp) {
+                    existingHelp = document.createElement('div');
+                    existingHelp.className = 'percentage-help text-info mt-1';
+                    marksObtainedInput.parentElement.appendChild(existingHelp);
+                }
+                existingHelp.innerHTML = `<i class="fas fa-calculator me-1"></i>${helpText}`;
+            }
+        }
+        
+        if (marksObtainedInput && totalMarksInput) {
+            marksObtainedInput.addEventListener('input', calculatePercentageAndGrade);
+            totalMarksInput.addEventListener('input', calculatePercentageAndGrade);
+        }
+        
+        // Form validation
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const marksObtained = parseFloat(marksObtainedInput.value) || 0;
+                const totalMarks = parseFloat(totalMarksInput.value) || 0;
+                
+                if (marksObtained > totalMarks) {
+                    e.preventDefault();
+                    alert('Marks obtained cannot be greater than total marks!');
+                    marksObtainedInput.focus();
+                    return false;
+                }
+            });
+        }
+    });
+</script>
+
+<script>
+    // Form validation
+    (function() {
+        'use strict';
+        window.addEventListener('load', function() {
+            var forms = document.getElementsByClassName('needs-validation');
+            var validation = Array.prototype.filter.call(forms, function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+</script>
+{% endblock %}

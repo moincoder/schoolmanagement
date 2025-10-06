@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load permission_tags %}
+{% block title %}Teachers - School Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <div class="card-header" style="background-color: #28a745; color: white;">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h2 class="mb-0">
+                                <i class="fas fa-chalkboard-teacher me-2"></i>Teachers
+                            </h2>
+                            <p class="mb-0 opacity-75">Manage teaching staff</p>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            {% if user|has_permission:'can_manage_teachers' %}
+                            <a href="{% url 'teacher_add' %}" class="btn btn-light">
+                                <i class="fas fa-plus me-1"></i>Add New Teacher
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teachers Grid -->
+    <div class="row">
+        {% for teacher in teachers %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div style="background-color: #28a745;" class="rounded-circle me-3 d-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <i class="fas fa-user-tie text-white fa-lg"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0">
+                                <a href="{% url 'teacher_detail' teacher.pk %}" class="text-decoration-none">
+                                    {{ teacher.first_name }} {{ teacher.last_name }}
+                                </a>
+                            </h6>
+                            <small class="text-muted">{{ teacher.department }}</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted d-block">
+                            <i class="fas fa-envelope me-1"></i>{{ teacher.email }}
+                        </small>
+                        {% if teacher.phone %}
+                        <small class="text-muted d-block">
+                            <i class="fas fa-phone me-1"></i>{{ teacher.phone }}
+                        </small>
+                        {% endif %}
+                        {% if teacher.hire_date %}
+                        <small class="text-muted d-block">
+                            <i class="fas fa-calendar me-1"></i>Hired: {{ teacher.hire_date }}
+                        </small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Department Badge -->
+                    <div class="mb-3">
+                        <span class="badge" style="background-color: #28a745; color: white;">{{ teacher.department }}</span>
+                    </div>
+
+                    <!-- Courses Count -->
+                    <div class="mb-3">
+                        <small class="text-muted">Teaching:</small>
+                        {% if teacher.course_set.count > 0 %}
+                            <span class="badge" style="background-color: #495057; color: white;">{{ teacher.course_set.count }} course{{ teacher.course_set.count|pluralize }}</span>
+                        {% else %}
+                            <span class="text-muted">No courses assigned</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="card-footer bg-light">
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'teacher_detail' teacher.pk %}" class="btn btn-sm flex-fill" style="background-color: #495057; color: white;">
+                            <i class="fas fa-eye me-1"></i>View
+                        </a>
+                        {% if user|has_permission:'can_manage_teachers' %}
+                        <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-sm flex-fill" style="background-color: #fd7e14; color: white;">
+                            <i class="fas fa-edit me-1"></i>Edit
+                        </a>
+                        <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-sm flex-fill" style="background-color: #dc3545; color: white;"
+                           onclick="return confirm('Delete {{ teacher.first_name }} {{ teacher.last_name }}?')">
+                            <i class="fas fa-trash me-1"></i>Delete
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-chalkboard-teacher fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">No Teachers Found</h4>
+                    <p class="text-muted">No teachers have been added yet.</p>
+                    {% if user|has_permission:'can_manage_teachers' %}
+                    <a href="{% url 'teacher_add' %}" class="btn" style="background-color: #28a745; color: white;">
+                        <i class="fas fa-plus me-1"></i>Add First Teacher
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Teachers Summary -->
+    {% if teachers %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h4 class="text-success mb-0">{{ teachers|length }}</h4>
+                            <small class="text-muted">Total Teachers</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-primary mb-0">
+                                {% for teacher in teachers %}
+                                    {% if forloop.first %}{{ teacher.course_set.count }}{% endif %}
+                                {% endfor %}
+                            </h4>
+                            <small class="text-muted">Departments</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-warning mb-0">
+                                {% with total_courses=0 %}
+                                    {% for teacher in teachers %}
+                                        {% with total_courses=total_courses|add:teacher.course_set.count %}
+                                        {% endwith %}
+                                    {% endfor %}
+                                    {{ total_courses }}
+                                {% endwith %}
+                            </h4>
+                            <small class="text-muted">Courses Taught</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-info mb-0">
+                                {% now "Y" %}
+                            </h4>
+                            <small class="text-muted">Academic Year</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .badge {
+        font-size: 0.7rem;
+    }
+</style>
+{% endblock %}

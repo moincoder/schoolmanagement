@@ -1,0 +1,286 @@
+{% extends 'base.html' %}
+
+{% block title %}Fee Details - {{ fee.student.first_name }} {{ fee.student.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Page Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark fw-bold">
+                        <i class="fas fa-receipt me-2" style="color: var(--primary-dark);"></i>
+                        Fee Details
+                    </h2>
+                    <p class="text-muted mb-0">Complete information about fee record</p>
+                </div>
+                <div>
+                    <a href="{% url 'fee_list' %}" class="btn btn-outline-secondary me-2">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Fees
+                    </a>
+                    <a href="{% url 'fee_update' fee.pk %}" class="btn btn-warning">
+                        <i class="fas fa-edit me-1"></i>Edit Fee
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Fee Information Card -->
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));">
+                            <h5 class="card-title text-white mb-0">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Fee Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">
+                                        <i class="fas fa-user me-1"></i>Student
+                                    </label>
+                                    <div class="d-flex align-items-center">
+                                        {% if fee.student.p_image %}
+                                            <div class="me-3">
+                                                <img src="{{ fee.student.p_image.url }}" alt="{{ fee.student.first_name }} {{ fee.student.last_name }}" 
+                                                     class="rounded-circle border border-2 border-primary" 
+                                                     style="width: 60px; height: 60px; object-fit: cover;">
+                                            </div>
+                                        {% else %}
+                                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                                <span class="text-white fw-bold fs-4">{{ fee.student.first_name.0|upper }}{{ fee.student.last_name.0|upper }}</span>
+                                            </div>
+                                        {% endif %}
+                                        <div>
+                                            <div class="fs-5 fw-bold text-dark">{{ fee.student.first_name }} {{ fee.student.last_name }}</div>
+                                            <small class="text-muted">{{ fee.student.email }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">
+                                        <i class="fas fa-tag me-1"></i>Fee Type
+                                    </label>
+                                    <p class="fs-5 mb-0">
+                                        <span class="badge text-white px-3 py-2" style="background: var(--secondary-dark); font-size: 0.9rem;">
+                                            {{ fee.fee_type|title }}
+                                        </span>
+                                    </p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">
+                                        <i class="fas fa-money-bill me-1"></i>Amount
+                                    </label>
+                                    <p class="fs-4 fw-bold text-success mb-0">PKR {{ fee.amount }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">
+                                        <i class="fas fa-calendar me-1"></i>Due Date
+                                    </label>
+                                    <p class="fs-5 text-dark mb-0">{{ fee.due_date|date:"F d, Y" }}</p>
+                                    {% if is_overdue %}
+                                        <small class="text-danger fw-semibold">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>Overdue
+                                        </small>
+                                    {% else %}
+                                        <small class="text-muted">{{ fee.due_date|timeuntil }} remaining</small>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">
+                                        <i class="fas fa-check-circle me-1"></i>Payment Status
+                                    </label>
+                                    <p class="fs-5 mb-0">
+                                        {% if fee.status == 'paid' %}
+                                            <span class="badge bg-success px-3 py-2 fs-6">
+                                                <i class="fas fa-check me-1"></i>Paid
+                                            </span>
+                                        {% elif fee.status == 'partial' %}
+                                            <span class="badge bg-warning px-3 py-2 fs-6">
+                                                <i class="fas fa-clock me-1"></i>Partial
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-danger px-3 py-2 fs-6">
+                                                <i class="fas fa-times me-1"></i>Unpaid
+                                            </span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                {% if fee.payment_date %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">
+                                        <i class="fas fa-calendar-check me-1"></i>Payment Date
+                                    </label>
+                                    <p class="fs-5 text-dark mb-0">{{ fee.payment_date|date:"F d, Y" }}</p>
+                                    <small class="text-muted">{{ fee.payment_date|timesince }} ago</small>
+                                </div>
+                                {% endif %}
+                                {% if fee.description %}
+                                <div class="col-12 mb-3">
+                                    <label class="form-label text-muted fw-semibold">
+                                        <i class="fas fa-align-left me-1"></i>Description
+                                    </label>
+                                    <p class="text-dark">{{ fee.description }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Information Card -->
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header" style="background: linear-gradient(135deg, var(--success-color), #20c997);">
+                            <h5 class="card-title text-white mb-0">
+                                <i class="fas fa-user-graduate me-2"></i>
+                                Student Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">Email</label>
+                                    <p class="text-dark mb-0">{{ student.email }}</p>
+                                </div>
+                                {% if student.phone %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">Phone</label>
+                                    <p class="text-dark mb-0">{{ student.phone }}</p>
+                                </div>
+                                {% endif %}
+                                {% if student.roll_no %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">Roll Number</label>
+                                    <p class="text-dark mb-0">{{ student.roll_no }}</p>
+                                </div>
+                                {% endif %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted fw-semibold">Enrollment Date</label>
+                                    <p class="text-dark mb-0">{{ student.enrollment_date|date:"F d, Y" }}</p>
+                                </div>
+                                {% if student.course.all %}
+                                <div class="col-12 mb-3">
+                                    <label class="form-label text-muted fw-semibold">Enrolled Courses</label>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        {% for course in student.course.all %}
+                                            <span class="badge bg-primary px-3 py-2">{{ course.title }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fee Status & Actions Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Payment Summary -->
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header" style="background: linear-gradient(135deg, var(--warning-color), #f39c12);">
+                            <h5 class="card-title text-white mb-0">
+                                <i class="fas fa-chart-pie me-2"></i>
+                                Payment Summary
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-muted">Amount Due</span>
+                                    <span class="fw-bold fs-5 text-dark">PKR {{ fee.amount }}</span>
+                                </div>
+                                <div class="progress" style="height: 10px;">
+                                    {% if fee.status == 'paid' %}
+                                        <div class="progress-bar bg-success" style="width: 100%"></div>
+                                    {% elif fee.status == 'partial' %}
+                                        <div class="progress-bar bg-warning" style="width: 50%"></div>
+                                    {% else %}
+                                        <div class="progress-bar bg-danger" style="width: 0%"></div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            {% if is_overdue and fee.status != 'paid' %}
+                            <div class="alert alert-danger border-0 p-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <div>
+                                        <strong>Overdue Payment</strong><br>
+                                        <small>This fee is past its due date</small>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header" style="background: linear-gradient(135deg, #17a2b8, #138496);">
+                            <h5 class="card-title text-white mb-0">
+                                <i class="fas fa-bolt me-2"></i>
+                                Quick Actions
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'fee_update' fee.pk %}" class="btn btn-outline-warning">
+                                    <i class="fas fa-edit me-2"></i>Edit Fee
+                                </a>
+                                {% if fee.status != 'paid' %}
+                                <button class="btn btn-outline-success" onclick="markAsPaid()">
+                                    <i class="fas fa-check me-2"></i>Mark as Paid
+                                </button>
+                                {% endif %}
+                                <a href="{% url 'fee_list' %}" class="btn btn-outline-primary">
+                                    <i class="fas fa-list me-2"></i>All Fees
+                                </a>
+                                <a href="{% url 'student_detail' fee.student.pk %}" class="btn btn-outline-info">
+                                    <i class="fas fa-user me-2"></i>Student Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .btn {
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+    
+    .progress {
+        border-radius: 10px;
+    }
+    
+    .alert {
+        border-radius: 8px;
+    }
+</style>
+
+<script>
+    function markAsPaid() {
+        if (confirm('Are you sure you want to mark this fee as paid?')) {
+            // This would typically make an AJAX call to update the fee status
+            // For now, we'll redirect to the edit page
+            window.location.href = "{% url 'fee_update' fee.pk %}";
+        }
+    }
+</script>
+{% endblock %}

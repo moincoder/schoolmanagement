@@ -1,0 +1,542 @@
+{% extends "base.html" %}
+{% block title %}Update {{course.title}} - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            
+            <!-- Page Header -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header py-3" style="background: linear-gradient(135deg, #fd7e14 0%, #e55100 100%);">
+                    <div class="d-flex align-items-center text-white">
+                        <i class="fas fa-edit fa-2x me-3"></i>
+                        <div>
+                            <h4 class="mb-0 fw-bold">Update Course</h4>
+                            <small class="text-light">Modify {{course.title}} course information</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    
+                    <!-- Error Display -->
+                    {% if form.errors %}
+                        <div class="alert alert-danger border-0 shadow-sm mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Please correct the following errors:</strong>
+                            </div>
+                            <ul class="mb-0">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <li>{{ field|title }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <!-- Course Information Section -->
+                            <div class="col-12 mb-4">
+                                <h5 class="border-bottom pb-2 mb-3" style="color: #2c3e50;">
+                                    <i class="fas fa-book me-2"></i>Course Information
+                                </h5>
+                            </div>
+                            
+                            <!-- Basic Fields -->
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold" style="color: #2c3e50;">
+                                    <i class="fas fa-book me-2"></i>{{ form.title.label }}
+                                    {% if form.title.field.required %}<span class="text-danger">*</span>{% endif %}
+                                </label>
+                                {{ form.title.as_widget }}
+                                {% if form.title.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.title.errors %}
+                                            <div><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.code.id_for_label }}" class="form-label fw-semibold" style="color: #2c3e50;">
+                                    <i class="fas fa-code me-2"></i>{{ form.code.label }}
+                                    {% if form.code.field.required %}<span class="text-danger">*</span>{% endif %}
+                                </label>
+                                {{ form.code.as_widget }}
+                                {% if form.code.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.code.errors %}
+                                            <div><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="{{ form.teacher.id_for_label }}" class="form-label fw-semibold" style="color: #2c3e50;">
+                                    <i class="fas fa-chalkboard-teacher me-2"></i>{{ form.teacher.label }}
+                                    {% if form.teacher.field.required %}<span class="text-danger">*</span>{% endif %}
+                                </label>
+                                {{ form.teacher.as_widget }}
+                                {% if form.teacher.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.teacher.errors %}
+                                            <div><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold" style="color: #2c3e50;">
+                                    <i class="fas fa-align-left me-2"></i>{{ form.description.label }}
+                                </label>
+                                {{ form.description.as_widget }}
+                                {% if form.description.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.description.errors %}
+                                            <div><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Student Enrollment Section -->
+                            <div class="col-12 mb-4">
+                                <h5 class="border-bottom pb-2 mb-3 mt-3" style="color: #2c3e50;">
+                                    <i class="fas fa-users me-2"></i>Student Enrollment
+                                </h5>
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-semibold" style="color: #2c3e50;">
+                                    <i class="fas fa-users me-2"></i>Select Students
+                                </label>
+                                
+                                <!-- Search Input -->
+                                <div class="student-selector">
+                                    <input type="text" id="student-search" class="form-control mb-3" 
+                                           placeholder="🔍 Search students by name, email, or roll number...">
+                                    
+                                    <!-- Selected Students Display -->
+                                    <div id="selected-students" class="selected-students mb-3">
+                                        <div class="selected-student-header">
+                                            <strong>Selected Students (<span id="selected-count">0</span>):</strong>
+                                        </div>
+                                        <div id="selected-students-list" class="selected-students-list"></div>
+                                    </div>
+                                    
+                                    <!-- Search Results -->
+                                    <div id="student-results" class="student-results" style="display: none;">
+                                        <div class="student-results-header">
+                                            <strong>Search Results:</strong>
+                                        </div>
+                                        <div id="student-results-list" class="student-results-list"></div>
+                                    </div>
+                                    
+                                    <!-- Hidden multiple select for form submission -->
+                                    {{ form.students.as_widget }}
+                                </div>
+                                
+                                {% if form.students.help_text %}
+                                    <div class="form-text text-muted small">
+                                        <i class="fas fa-info-circle me-1"></i>{{ form.students.help_text }}
+                                    </div>
+                                {% endif %}
+                                
+                                {% if form.students.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.students.errors %}
+                                            <div><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="{% url 'course_detail' course.pk %}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left me-2"></i>Back to Course
+                                    </a>
+                                    <div>
+                                        <a href="{% url 'course_list' %}" class="btn btn-outline-info me-2">
+                                            <i class="fas fa-list me-2"></i>All Courses
+                                        </a>
+                                        <button type="submit" class="btn btn-warning btn-lg">
+                                            <i class="fas fa-save me-2"></i>Update Course
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+    .form-control, .form-select, textarea {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+        font-size: 16px;
+    }
+    
+    .form-control:focus, .form-select:focus, textarea:focus {
+        border-color: #2c3e50;
+        box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.15);
+    }
+    
+    .btn {
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .card {
+        border-radius: 12px;
+    }
+    
+    .form-label {
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+    
+    textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    
+    /* Student Selector Styles */
+    .student-selector {
+        position: relative;
+    }
+    
+    .student-selector select {
+        display: none; /* Hide the default select */
+    }
+    
+    .selected-students {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        min-height: 60px;
+    }
+    
+    .selected-student-header {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+    
+    .selected-students-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .student-tag {
+        background: linear-gradient(135deg, #2c3e50 0%, #495057 100%);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 4px rgba(44, 62, 80, 0.2);
+    }
+    
+    .student-tag .remove-btn {
+        background: rgba(255,255,255,0.3);
+        border: none;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+    }
+    
+    .student-tag .remove-btn:hover {
+        background: rgba(220,53,69,0.8);
+    }
+    
+    .student-results {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+        background: white;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .student-results-header {
+        padding: 12px 15px;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .student-results-list {
+        max-height: 240px;
+        overflow-y: auto;
+    }
+    
+    .student-option {
+        padding: 12px 15px;
+        border-bottom: 1px solid #f1f3f4;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .student-option:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .student-option.selected {
+        background-color: #e8f4f8;
+        border-left: 4px solid #2c3e50;
+    }
+    
+    .student-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2c3e50 0%, #495057 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        box-shadow: 0 2px 4px rgba(44, 62, 80, 0.2);
+    }
+    
+    .student-info {
+        flex: 1;
+    }
+    
+    .student-name {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .student-details {
+        font-size: 12px;
+        color: #6c757d;
+    }
+    
+    .no-results {
+        padding: 20px;
+        text-align: center;
+        color: #6c757d;
+        font-style: italic;
+    }
+</style>
+
+<!-- JavaScript for Student Selection -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('student-search');
+    const resultsContainer = document.getElementById('student-results');
+    const resultsList = document.getElementById('student-results-list');
+    const selectedContainer = document.getElementById('selected-students-list');
+    const selectedCount = document.getElementById('selected-count');
+    const hiddenSelect = document.querySelector('#id_students');
+    
+    let selectedStudents = new Map();
+    let allStudents = [];
+    let searchTimeout;
+    
+    // Initialize with pre-selected students (for edit mode)
+    Array.from(hiddenSelect.selectedOptions).forEach(option => {
+        const studentData = {
+            id: parseInt(option.value),
+            name: option.text.split(' (')[0], // Get name before email
+            email: option.text.includes('(') ? option.text.split('(')[1].split(')')[0] : '',
+            rollNo: option.text.includes('Roll: ') ? option.text.split('Roll: ')[1] : ''
+        };
+        selectedStudents.set(studentData.id, studentData);
+    });
+    updateSelectedDisplay();
+    
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+        const query = this.value.trim();
+        
+        clearTimeout(searchTimeout);
+        
+        if (query.length < 2) {
+            resultsContainer.style.display = 'none';
+            return;
+        }
+        
+        searchTimeout = setTimeout(() => {
+            searchStudents(query);
+        }, 300);
+    });
+    
+    function searchStudents(query) {
+        const url = `{% url 'student_search_ajax' %}?q=${encodeURIComponent(query)}&course_id={{ course.pk }}`;
+        
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                displaySearchResults(data.results);
+                resultsContainer.style.display = 'block';
+            })
+            .catch(error => {
+                console.error('Search error:', error);
+                displaySearchResults([]);
+            });
+    }
+    
+    function displaySearchResults(students) {
+        if (students.length === 0) {
+            resultsList.innerHTML = '<div class="no-results">No students found</div>';
+            return;
+        }
+        
+        resultsList.innerHTML = students.map(student => {
+            const isSelected = selectedStudents.has(student.id);
+            const nameParts = student.text.split(' (')[0].split(' ');
+            const initials = nameParts.map(part => part.charAt(0).toUpperCase()).join('');
+            
+            return `
+                <div class="student-option ${isSelected ? 'selected' : ''}" 
+                     onclick="toggleStudent(${student.id}, '${student.text}')">
+                    <div class="student-avatar">${initials}</div>
+                    <div class="student-info">
+                        <div class="student-name">${student.text.split(' (')[0]}</div>
+                        <div class="student-details">${student.text.includes('(') ? student.text.split('(')[1] : ''}</div>
+                    </div>
+                    ${isSelected ? '<i class="fas fa-check" style="color: #2c3e50;"></i>' : ''}
+                </div>
+            `;
+        }).join('');
+    }
+    
+    window.toggleStudent = function(id, text) {
+        if (selectedStudents.has(id)) {
+            selectedStudents.delete(id);
+        } else {
+            const studentData = {
+                id: id,
+                name: text.split(' (')[0],
+                email: text.includes('(') ? text.split('(')[1].split(')')[0] : '',
+                rollNo: text.includes('Roll: ') ? text.split('Roll: ')[1] : ''
+            };
+            selectedStudents.set(id, studentData);
+        }
+        
+        updateSelectedDisplay();
+        updateHiddenSelect();
+        
+        // Update the visual state in search results
+        const option = event.target.closest('.student-option');
+        option.classList.toggle('selected');
+        const checkIcon = option.querySelector('.fa-check');
+        if (selectedStudents.has(id)) {
+            if (!checkIcon) {
+                option.innerHTML += '<i class="fas fa-check" style="color: #2c3e50;"></i>';
+            }
+        } else {
+            if (checkIcon) {
+                checkIcon.remove();
+            }
+        }
+    };
+    
+    function updateSelectedDisplay() {
+        selectedCount.textContent = selectedStudents.size;
+        
+        if (selectedStudents.size === 0) {
+            selectedContainer.innerHTML = '<div class="text-muted">No students selected</div>';
+            return;
+        }
+        
+        selectedContainer.innerHTML = Array.from(selectedStudents.values()).map(student => {
+            const nameParts = student.name.split(' ');
+            const initials = nameParts.map(part => part.charAt(0).toUpperCase()).join('');
+            
+            return `
+                <div class="student-tag">
+                    <span>${student.name}</span>
+                    <button type="button" class="remove-btn" onclick="removeStudent(${student.id})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    window.removeStudent = function(id) {
+        selectedStudents.delete(id);
+        updateSelectedDisplay();
+        updateHiddenSelect();
+        
+        // Update search results if visible
+        const option = document.querySelector(`.student-option[onclick*="${id}"]`);
+        if (option) {
+            option.classList.remove('selected');
+            const checkIcon = option.querySelector('.fa-check');
+            if (checkIcon) checkIcon.remove();
+        }
+    };
+    
+    function updateHiddenSelect() {
+        // Clear all selections
+        Array.from(hiddenSelect.options).forEach(option => {
+            option.selected = false;
+        });
+        
+        // Select the chosen students
+        selectedStudents.forEach((student, id) => {
+            const option = hiddenSelect.querySelector(`option[value="${id}"]`);
+            if (option) {
+                option.selected = true;
+            }
+        });
+    }
+    
+    // Hide results when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.student-selector')) {
+            resultsContainer.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}

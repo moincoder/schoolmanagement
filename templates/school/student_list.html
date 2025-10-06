@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% load permission_tags %}
+{% block title %}Students - School Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <div class="card-header" style="background-color: #2c3e50; color: white;">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h2 class="mb-0">
+                                <i class="fas fa-users me-2"></i>Students
+                            </h2>
+                            <p class="mb-0 opacity-75">Manage student records</p>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            {% if user|has_permission:'can_manage_students' %}
+                            <a href="{% url 'student_add' %}" class="btn btn-light me-2">
+                                <i class="fas fa-plus me-1"></i>Add New Student
+                            </a>
+                            {% endif %}
+                            {% if user|has_permission:'can_view_reports' %}
+                            <a href="{% url 'export_students_csv' %}" class="btn" style="background-color: #28a745; color: white;">
+                                <i class="fas fa-download me-1"></i>Export CSV
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <span class="input-group-text" style="background-color: #495057; color: white;">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <input type="text" name="q" class="form-control" 
+                                       placeholder="Search by name, email, or course..." 
+                                       value="{{ request.GET.q }}">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-grid gap-2 d-md-flex">
+                                <button type="submit" class="btn flex-fill" style="background-color: #2c3e50; color: white;">
+                                    <i class="fas fa-search me-1"></i>Search
+                                </button>
+                                <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-1"></i>Clear
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students Grid -->
+    <div class="row">
+        {% for student in students %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        {% if student.p_image %}
+                            <img src="{{ student.p_image.url }}" alt="{{ student.first_name }}" 
+                                 class="rounded-circle me-3" 
+                                 style="width: 60px; height: 60px; object-fit: cover;">
+                        {% else %}
+                            <div style="background-color: #6c757d;" class="rounded-circle me-3 d-flex align-items-center justify-content-center" 
+                                 style="width: 60px; height: 60px;">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                        {% endif %}
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0">
+                                <a href="{% url 'student_detail' student.pk %}" class="text-decoration-none">
+                                    {{ student.first_name }} {{ student.last_name }}
+                                </a>
+                            </h6>
+                            <small class="text-muted">
+                                {% if student.roll_no %}
+                                    Roll: {{ student.roll_no }}
+                                {% else %}
+                                    No roll number
+                                {% endif %}
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted d-block">
+                            <i class="fas fa-envelope me-1"></i>{{ student.email }}
+                        </small>
+                        {% if student.phone %}
+                        <small class="text-muted d-block">
+                            <i class="fas fa-phone me-1"></i>{{ student.phone }}
+                        </small>
+                        {% endif %}
+                        <small class="text-muted d-block">
+                            <i class="fas fa-calendar me-1"></i>Enrolled: {{ student.enrollment_date }}
+                        </small>
+                    </div>
+
+                    <!-- Courses -->
+                    <div class="mb-3">
+                        <small class="text-muted">Courses:</small>
+                        {% if student.course.all %}
+                            {% for course in student.course.all|slice:":2" %}
+                                <span class="badge me-1" style="background-color: #495057; color: white;">{{ course.title }}</span>
+                            {% endfor %}
+                            {% if student.course.all|length > 2 %}
+                                <span class="badge" style="background-color: #6c757d; color: white;">+{{ student.course.all|length|add:"-2" }} more</span>
+                            {% endif %}
+                        {% else %}
+                            <span class="text-muted">No courses</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="card-footer bg-light">
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'student_detail' student.pk %}" class="btn btn-sm flex-fill" style="background-color: #495057; color: white;">
+                            <i class="fas fa-eye me-1"></i>View
+                        </a>
+                        {% if user|has_permission:'can_manage_students' %}
+                        <a href="{% url 'student_update' student.pk %}" class="btn btn-sm flex-fill" style="background-color: #fd7e14; color: white;">
+                            <i class="fas fa-edit me-1"></i>Edit
+                        </a>
+                        <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm flex-fill" style="background-color: #dc3545; color: white;"
+                           onclick="return confirm('Delete {{ student.first_name }} {{ student.last_name }}?')">
+                            <i class="fas fa-trash me-1"></i>Delete
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-user-plus fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">No Students Found</h4>
+                    <p class="text-muted">
+                        {% if request.GET.q %}
+                            No students match your search criteria.
+                        {% else %}
+                            No students have been added yet.
+                        {% endif %}
+                    </p>
+                    {% if user|has_permission:'can_manage_students' %}
+                    <a href="{% url 'student_add' %}" class="btn" style="background-color: #2c3e50; color: white;">
+                        <i class="fas fa-plus me-1"></i>Add First Student
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.paginator.num_pages > 1 %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <nav aria-label="Student pagination">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+                                <i class="fas fa-angle-double-left"></i> First
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+                                <i class="fas fa-angle-left"></i> Previous
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+                                Next <i class="fas fa-angle-right"></i>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+                                Last <i class="fas fa-angle-double-right"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Page Info -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <small class="text-muted">
+                Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} students
+            </small>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .badge {
+        font-size: 0.7rem;
+    }
+</style>
+{% endblock %}

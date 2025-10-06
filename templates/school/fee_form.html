@@ -1,0 +1,307 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit Fee{% else %}Add Fee{% endif %} - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Page Header -->
+            <div class="text-center mb-4">
+                <h2 class="text-dark fw-bold">
+                    <i class="fas fa-dollar-sign me-2" style="color: var(--primary-dark);"></i>
+                    {% if form.instance.pk %}Edit Fee Record{% else %}Add Fee Record{% endif %}
+                </h2>
+                <p class="text-muted">Manage student fee information</p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white p-4" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-receipt me-2"></i>
+                        Fee Information
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <!-- Student Selection -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-user me-2 text-primary"></i>Student *
+                                </label>
+                                {{ form.student }}
+                                {% if form.student.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.student.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Fee Type -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-tag me-2 text-success"></i>Fee Type *
+                                </label>
+                                {{ form.fee_type }}
+                                {% if form.fee_type.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.fee_type.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Amount -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-money-bill me-2 text-warning"></i>Amount *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text" style="background: var(--primary-dark); color: white; border: none;">
+                                        PKR
+                                    </span>
+                                    {{ form.amount }}
+                                </div>
+                                {% if form.amount.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.amount.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Due Date -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-calendar me-2 text-info"></i>Due Date *
+                                </label>
+                                {{ form.due_date }}
+                                {% if form.due_date.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.due_date.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Status -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-check-circle me-2 text-success"></i>Payment Status *
+                                </label>
+                                {{ form.status }}
+                                {% if form.status.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.status.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Payment Date -->
+                            {% if form.payment_date %}
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-calendar-check me-2 text-success"></i>Payment Date
+                                </label>
+                                {{ form.payment_date }}
+                                {% if form.payment_date.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.payment_date.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Leave blank if not yet paid
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-dark">
+                                <i class="fas fa-align-left me-2 text-secondary"></i>Description
+                            </label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.description.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Additional details about this fee (optional)
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <a href="{% url 'fee_list' %}" class="btn btn-outline-secondary btn-lg px-4">
+                                        <i class="fas fa-arrow-left me-2"></i>Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-primary btn-lg px-4" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark)); border: none;">
+                                        <i class="fas fa-save me-2"></i>
+                                        {% if form.instance.pk %}Update Fee{% else %}Save Fee{% endif %}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Fee Type Information -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--success-color), #20c997);">
+                    <h6 class="card-title text-white mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Fee Type Guidelines
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Common Fee Types:</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fas fa-graduation-cap text-success me-2"></i>
+                                    <strong>Tuition:</strong> Regular monthly/semester fees
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-book text-warning me-2"></i>
+                                    <strong>Books:</strong> Textbook and material costs
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-flask text-info me-2"></i>
+                                    <strong>Lab:</strong> Laboratory and equipment fees
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Payment Status:</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <span class="badge bg-danger me-2">Unpaid</span>
+                                    Payment pending
+                                </li>
+                                <li class="mb-2">
+                                    <span class="badge bg-warning me-2">Partial</span>
+                                    Partially paid
+                                </li>
+                                <li class="mb-2">
+                                    <span class="badge bg-success me-2">Paid</span>
+                                    Fully paid
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary-dark);
+        box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.25);
+    }
+    
+    .input-group .form-control {
+        border-left: none;
+    }
+    
+    .input-group-text {
+        border-right: none;
+    }
+    
+    .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 12px 24px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+    
+    .card {
+        border-radius: 12px;
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .form-label {
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+    
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+</style>
+
+<script>
+    // Form validation
+    (function() {
+        'use strict';
+        window.addEventListener('load', function() {
+            var forms = document.getElementsByClassName('needs-validation');
+            var validation = Array.prototype.filter.call(forms, function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+
+    // Auto-set payment date when status changes to 'paid'
+    document.addEventListener('DOMContentLoaded', function() {
+        const statusField = document.querySelector('select[name="status"]');
+        const paymentDateField = document.querySelector('input[name="payment_date"]');
+        
+        if (statusField && paymentDateField) {
+            statusField.addEventListener('change', function() {
+                if (this.value === 'paid' && !paymentDateField.value) {
+                    const today = new Date().toISOString().split('T')[0];
+                    paymentDateField.value = today;
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

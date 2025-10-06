@@ -1,0 +1,377 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit Guardian{% else %}Add Guardian{% endif %} - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Page Header -->
+            <div class="text-center mb-4">
+                <h2 class="text-dark fw-bold">
+                    <i class="fas fa-users me-2" style="color: var(--primary-dark);"></i>
+                    {% if form.instance.pk %}Edit Guardian{% else %}Add Guardian{% endif %}
+                </h2>
+                <p class="text-muted">Manage guardian information and contact details</p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white p-4" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-user-friends me-2"></i>
+                        Guardian Information
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information Section -->
+                        <div class="mb-4">
+                            <h5 class="text-primary border-bottom border-2 border-primary pb-2 mb-3">
+                                <i class="fas fa-user me-2"></i>
+                                Personal Information
+                            </h5>
+                            
+                            <div class="row">
+                                <!-- First Name -->
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-user me-2 text-primary"></i>First Name *
+                                    </label>
+                                    {{ form.first_name }}
+                                    {% if form.first_name.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.first_name.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Last Name -->
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-user me-2 text-primary"></i>Last Name *
+                                    </label>
+                                    {{ form.last_name }}
+                                    {% if form.last_name.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.last_name.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <!-- Relation -->
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-heart me-2 text-danger"></i>Relation to Student *
+                                    </label>
+                                    {{ form.relation }}
+                                    {% if form.relation.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.relation.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Gender -->
+                                {% if form.gender %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-venus-mars me-2 text-info"></i>Gender
+                                    </label>
+                                    {{ form.gender }}
+                                    {% if form.gender.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.gender.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Contact Information Section -->
+                        <div class="mb-4">
+                            <h5 class="text-success border-bottom border-2 border-success pb-2 mb-3">
+                                <i class="fas fa-phone me-2"></i>
+                                Contact Information
+                            </h5>
+                            
+                            <div class="row">
+                                <!-- Phone -->
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-phone me-2 text-success"></i>Phone Number *
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text" style="background: var(--success-color); color: white; border: none;">
+                                            <i class="fas fa-phone"></i>
+                                        </span>
+                                        {{ form.phone }}
+                                    </div>
+                                    {% if form.phone.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.phone.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-envelope me-2 text-warning"></i>Email Address
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text" style="background: var(--warning-color); color: white; border: none;">
+                                            <i class="fas fa-envelope"></i>
+                                        </span>
+                                        {{ form.email }}
+                                    </div>
+                                    {% if form.email.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.email.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Optional - for communication and updates
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information Section -->
+                        <div class="mb-4">
+                            <h5 class="text-info border-bottom border-2 border-info pb-2 mb-3">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Additional Information
+                            </h5>
+                            
+                            <!-- Address -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-map-marker-alt me-2 text-info"></i>Address
+                                </label>
+                                {{ form.address }}
+                                {% if form.address.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.address.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Full residential address for contact purposes
+                                </div>
+                            </div>
+
+                            <!-- Occupation -->
+                            {% if form.occupation %}
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-briefcase me-2 text-secondary"></i>Occupation
+                                    </label>
+                                    {{ form.occupation }}
+                                    {% if form.occupation.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.occupation.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Emergency Contact -->
+                                {% if form.emergency_contact %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-dark">
+                                        <i class="fas fa-exclamation-triangle me-2 text-danger"></i>Emergency Contact
+                                    </label>
+                                    {{ form.emergency_contact }}
+                                    {% if form.emergency_contact.errors %}
+                                        <div class="text-danger mt-1">
+                                            {% for error in form.emergency_contact.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <a href="{% url 'guardian_list' %}" class="btn btn-outline-secondary btn-lg px-4">
+                                        <i class="fas fa-arrow-left me-2"></i>Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-primary btn-lg px-4" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark)); border: none;">
+                                        <i class="fas fa-save me-2"></i>
+                                        {% if form.instance.pk %}Update Guardian{% else %}Save Guardian{% endif %}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Guardian Information Guidelines -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--success-color), #20c997);">
+                    <h6 class="card-title text-white mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Guardian Information Guidelines
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Required Information:</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Full Name:</strong> Complete first and last name
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Relation:</strong> Relationship to the student
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Phone:</strong> Primary contact number
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Relation Types:</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fas fa-users text-info me-2"></i>
+                                    <strong>Father/Mother:</strong> Biological parents
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-heart text-danger me-2"></i>
+                                    <strong>Guardian:</strong> Legal guardian
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-user-friends text-warning me-2"></i>
+                                    <strong>Relative:</strong> Other family members
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select, textarea {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus, textarea:focus {
+        border-color: var(--primary-dark);
+        box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.25);
+    }
+    
+    .input-group .form-control {
+        border-left: none;
+    }
+    
+    .input-group-text {
+        border-right: none;
+    }
+    
+    .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 12px 24px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+    
+    .card {
+        border-radius: 12px;
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .form-label {
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+    
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+    
+    .border-2 {
+        border-width: 2px !important;
+    }
+</style>
+
+<script>
+    // Form validation
+    (function() {
+        'use strict';
+        window.addEventListener('load', function() {
+            var forms = document.getElementsByClassName('needs-validation');
+            var validation = Array.prototype.filter.call(forms, function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+
+    // Phone number formatting
+    document.addEventListener('DOMContentLoaded', function() {
+        const phoneInput = document.querySelector('input[name="phone"]');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 6) {
+                    value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+                } else if (value.length >= 3) {
+                    value = value.replace(/(\d{3})(\d{0,3})/, '($1) $2');
+                }
+                e.target.value = value;
+            });
+        }
+    });
+</script>
+{% endblock %}

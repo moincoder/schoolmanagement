@@ -1,0 +1,528 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-lg border-0 hero-section" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); min-height: 300px;">
+                <div class="card-body text-white text-center py-5">
+                    <h1 class="display-4 fw-bold mb-3 text-white">
+                        <i class="fas fa-graduation-cap me-3"></i>
+                        School Management System
+                    </h1>
+                    <p class="lead mb-4 text-white">Streamline your educational institution's operations with our comprehensive management platform</p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="row text-center text-white">
+                                <div class="col-md-4 mb-3">
+                                    <div class="mb-2">
+                                        <i class="fas fa-users fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="text-white">Student Management</h5>
+                                    <small class="text-light">Comprehensive student records</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="mb-2">
+                                        <i class="fas fa-chalkboard-teacher fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="text-white">Teacher Portal</h5>
+                                    <small class="text-light">Manage teaching staff</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="mb-2">
+                                        <i class="fas fa-book fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="text-white">Course Management</h5>
+                                    <small class="text-light">Academic course tracking</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Action buttons in hero -->
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <a href="{% url 'student_list' %}" class="btn btn-light btn-lg me-2 mb-2">
+                                        <i class="fas fa-users me-2"></i>View Students
+                                    </a>
+                                    <a href="{% url 'teacher_list' %}" class="btn btn-outline-light btn-lg me-2 mb-2">
+                                        <i class="fas fa-chalkboard-teacher me-2"></i>View Teachers
+                                    </a>
+                                    <a href="{% url 'course_list' %}" class="btn btn-outline-light btn-lg mb-2">
+                                        <i class="fas fa-book me-2"></i>View Courses
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Statistics Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow border-0">
+                <div class="card-header py-3" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+                    <h4 class="mb-0 text-white fw-bold">
+                        <i class="fas fa-chart-bar me-2"></i>Dashboard Overview
+                    </h4>
+                    <small class="text-light">Real-time statistics of your school management system</small>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row text-center">
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #495057 0%, #6c757d 50%);">
+                                <div class="card-body text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-start">
+                                            <h2 class="fw-bold mb-0">{{ total_students|default:0 }}</h2>
+                                            <p class="mb-0">Total Students</p>
+                                            <small class="text-light">Enrolled students</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <i class="fas fa-user-graduate fa-3x opacity-75"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #28a745 0%, #20c997 50%);">
+                                <div class="card-body text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-start">
+                                            <h2 class="fw-bold mb-0">{{ total_teachers|default:0 }}</h2>
+                                            <p class="mb-0">Total Teachers</p>
+                                            <small class="text-light">Teaching staff</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <i class="fas fa-chalkboard-teacher fa-3x opacity-75"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #fd7e14 0%, #e55100 50%);">
+                                <div class="card-body text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-start">
+                                            <h2 class="fw-bold mb-0">{{ total_courses|default:0 }}</h2>
+                                            <p class="mb-0">Total Courses</p>
+                                            <small class="text-light">Available courses</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <i class="fas fa-book fa-3x opacity-75"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 50%);">
+                                <div class="card-body text-white">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-start">
+                                            <h2 class="fw-bold mb-0">{{ active_courses|default:0 }}</h2>
+                                            <p class="mb-0">Active Courses</p>
+                                            <small class="text-light">Currently running</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <i class="fas fa-play-circle fa-3x opacity-75"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Summary Row -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert alert-info border-0 shadow-sm">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <strong><i class="fas fa-calendar me-1"></i>Academic Year:</strong> {% now "Y" %}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <strong><i class="fas fa-chart-line me-1"></i>System Status:</strong> 
+                                        <span class="badge bg-success">Operational</span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <strong><i class="fas fa-clock me-1"></i>Last Updated:</strong> {% now "M d, Y H:i" %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Dashboard -->
+    <div class="row mb-5">
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; background-color: #495057;">
+                        <i class="fas fa-user-graduate fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2" style="color: #2c3e50;">
+                        Students
+                    </h3>
+                    <p class="text-muted mb-3">Manage student records, enrollments, and academic progress</p>
+                    <a href="{% url 'student_list' %}" class="btn btn-sm" style="background-color: #495057; color: white;">
+                        <i class="fas fa-arrow-right me-1"></i>View All Students
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; background-color: #28a745;">
+                        <i class="fas fa-chalkboard-teacher fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2" style="color: #28a745;">
+                        Teachers
+                    </h3>
+                    <p class="text-muted mb-3">Manage teaching staff, departments, and course assignments</p>
+                    <a href="{% url 'teacher_list' %}" class="btn btn-sm" style="background-color: #28a745; color: white;">
+                        <i class="fas fa-arrow-right me-1"></i>View All Teachers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; background-color: #6c757d;">
+                        <i class="fas fa-book fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2" style="color: #2c3e50;">
+                        Courses
+                    </h3>
+                    <p class="text-muted mb-3">Manage academic courses, curricula, and course materials</p>
+                    <a href="{% url 'course_list' %}" class="btn btn-sm" style="background-color: #6c757d; color: white;">
+                        <i class="fas fa-arrow-right me-1"></i>View All Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; background-color: #495057;">
+                        <i class="fas fa-chart-line fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2" style="color: #2c3e50;">
+                        Reports
+                        {% comment %} <span class="badge bg-info ms-2">Active</span> {% endcomment %}
+                    </h3>
+                    <p class="text-muted mb-3">Generate comprehensive reports and analytics</p>
+                    <a href="{% url 'student_list' %}" class="btn btn-sm" style="background-color: #495057; color: white;">
+                        <i class="fas fa-arrow-right me-1"></i>View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions & Management Modules -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));">
+                    <h4 class="mb-0 text-white fw-bold">
+                        <i class="fas fa-th-large me-2"></i>Management Modules
+                    </h4>
+                    <small class="text-light">Quick access to all system functions</small>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Main Modules Row -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px; background: var(--primary-dark);">
+                                        <i class="fas fa-users fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2 text-dark">Students</h5>
+                                    <p class="text-muted small mb-3">Manage student records and enrollments</p>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'student_list' %}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-list me-1"></i>View All
+                                        </a>
+                                        <a href="{% url 'student_add' %}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Add New
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px; background: var(--success-color);">
+                                        <i class="fas fa-chalkboard-teacher fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2 text-dark">Teachers</h5>
+                                    <p class="text-muted small mb-3">Manage teaching staff and assignments</p>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'teacher_list' %}" class="btn btn-outline-success btn-sm">
+                                            <i class="fas fa-list me-1"></i>View All
+                                        </a>
+                                        <a href="{% url 'teacher_add' %}" class="btn btn-success btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Add New
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px; background: var(--warning-color);">
+                                        <i class="fas fa-book fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2 text-dark">Courses</h5>
+                                    <p class="text-muted small mb-3">Manage academic courses and curriculum</p>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'course_list' %}" class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-list me-1"></i>View All
+                                        </a>
+                                        <a href="{% url 'course_add' %}" class="btn btn-warning btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Add New
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px; background: #6f42c1;">
+                                        <i class="fas fa-users fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2 text-dark">Guardians</h5>
+                                    <p class="text-muted small mb-3">Manage student guardian information</p>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'guardian_list' %}" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-list me-1"></i>View All
+                                        </a>
+                                        <a href="{% url 'guardian_add' %}" class="btn btn-secondary btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Add New
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academic Operations Row -->
+                    <div class="row mb-4">
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px; background: #17a2b8;">
+                                        <i class="fas fa-clipboard-list fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2 text-dark">Examinations</h5>
+                                    <p class="text-muted small mb-3">Schedule and manage exams</p>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'exam_list' %}" class="btn btn-outline-info btn-sm">
+                                            <i class="fas fa-list me-1"></i>All Exams
+                                        </a>
+                                        <a href="{% url 'exam_add' %}" class="btn btn-info btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Schedule Exam
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px; background: #28a745;">
+                                        <i class="fas fa-chart-line fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2 text-dark">Results</h5>
+                                    <p class="text-muted small mb-3">View and manage exam results</p>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'result_list' %}" class="btn btn-outline-success btn-sm">
+                                            <i class="fas fa-chart-line me-1"></i>View Results
+                                        </a>
+                                        <a href="{% url 'exam_list' %}" class="btn btn-success btn-sm">
+                                            <i class="fas fa-file-alt me-1"></i>Select Exam
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px; background: var(--warning-color);">
+                                        <i class="fas fa-receipt fa-2x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2 text-dark">Fee Management</h5>
+                                    <p class="text-muted small mb-3">Manage student fees and payments</p>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'fee_list' %}" class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-receipt me-1"></i>All Fees
+                                        </a>
+                                        <a href="{% url 'fee_add' %}" class="btn btn-warning btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Add Fee Record
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity / Features -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header" style="background-color: #495057; color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star me-2"></i>Key Features
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Student Management:</strong> Complete student profiles with photos, courses, and records
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Course Management:</strong> Organize courses with instructors and student enrollments
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Teacher Portal:</strong> Manage teaching staff and their course assignments
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>PDF Reports:</strong> Generate detailed student reports and export data
+                        </li>
+                        <li class="mb-0">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Guardian Management:</strong> Track student guardian information and contacts
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header" style="background-color: #28a745; color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>System Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <div class="border-end">
+                                <h4 class="text-primary mb-0">{% now "Y" %}</h4>
+                                <small class="text-muted">Academic Year</small>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h4 class="text-success mb-0">{% now "F" %}</h4>
+                            <small class="text-muted">Current Month</small>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="text-center">
+                        <h6 class="text-muted mb-3">System Status</h6>
+                        <span class="badge fs-6" style="background-color: #28a745; color: white;">
+                            <i class="fas fa-check-circle me-1"></i>All Systems Operational
+                        </span>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>Last updated: {% now "M d, Y H:i" %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .btn {
+        transition: all 0.2s;
+    }
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+    .border-end {
+        border-right: 1px solid #dee2e6;
+    }
+    
+    /* Ensure hero content is visible */
+    .hero-section {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+        color: white !important;
+        min-height: 300px;
+    }
+    
+    .hero-section * {
+        color: white !important;
+    }
+    
+    .hero-section .btn-light {
+        color: #2c3e50 !important;
+    }
+    
+    /* Fallback for missing icons */
+    .fa:before {
+        content: "●" !important;
+    }
+</style>
+{% endblock %}

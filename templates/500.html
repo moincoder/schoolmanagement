@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Server Error - School Management System{% endblock %}
+
+{% block content %}
+<style>
+    .error-container {
+        height: calc(100vh - 76px); /* Subtract navbar height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .error-card {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        padding: 2rem;
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+    }
+    
+    .error-icon {
+        font-size: 3rem;
+        color: #e67e22;
+        margin-bottom: 1rem;
+    }
+    
+    .error-code {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+    
+    .error-title {
+        font-size: 1.5rem;
+        color: #34495e;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .error-message {
+        color: #7f8c8d;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+    
+    .btn-custom {
+        background: #3498db;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 25px;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.3s ease;
+        margin: 5px;
+    }
+    
+    .btn-custom:hover {
+        background: #2980b9;
+        color: white;
+        text-decoration: none;
+    }
+    
+    .btn-secondary-custom {
+        background: #34495e;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 25px;
+        color: white;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.3s ease;
+        margin: 5px;
+    }
+    
+    .btn-secondary-custom:hover {
+        background: #2c3e50;
+        color: white;
+        text-decoration: none;
+    }
+    
+    @media (max-width: 768px) {
+        .error-code { font-size: 2rem; }
+        .error-title { font-size: 1.3rem; }
+        .error-card { padding: 1.5rem; }
+    }
+</style>
+
+<div class="error-container">
+    <div class="error-card">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        
+        <div class="error-code">500</div>
+        <h1 class="error-title">Internal Server Error</h1>
+        
+        <div class="error-message">
+            <p><strong>Something went wrong!</strong> We're experiencing technical difficulties.</p>
+            <p>Our team has been notified and is working to fix the issue.</p>
+        </div>
+        
+        <div class="d-flex flex-column flex-md-row justify-content-center align-items-center">
+            <a href="/" class="btn-custom">
+                <i class="fas fa-home me-2"></i>
+                Go to Homepage
+            </a>
+            <a href="javascript:location.reload()" class="btn-secondary-custom">
+                <i class="fas fa-redo me-2"></i>
+                Try Again
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

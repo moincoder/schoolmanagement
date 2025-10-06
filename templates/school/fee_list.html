@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Fee Management - School Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <div class="card-header" style="background-color: #fd7e14; color: white;">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h2 class="mb-0">
+                                {% comment %} <i class="fas fa-dollar-sign me-2"></i> {% endcomment %}
+                                Fee Management
+                            </h2>
+                            <p class="mb-0 opacity-75">Track student payments and dues</p>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <a href="{% url 'fee_add' %}" class="btn btn-light">
+                                <i class="fas fa-plus me-1"></i>Add Fee Record
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fee Statistics -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card shadow border-0 h-100" style="background: linear-gradient(135deg, #28a745 0%, #20c997 50%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="fw-bold mb-0">PKR {{ total_collected|default:0 }}</h3>
+                            <p class="mb-0">Collected</p>
+                            <small class="text-light">Total payments received</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-money-bill-wave fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card shadow border-0 h-100" style="background: linear-gradient(135deg, #dc3545 0%, #fd7e14 50%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="fw-bold mb-0">PKR {{ total_pending|default:0 }}</h3>
+                            <p class="mb-0">Pending</p>
+                            <small class="text-light">Outstanding dues</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-clock fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card shadow border-0 h-100" style="background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 50%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="fw-bold mb-0">{{ overdue_count|default:0 }}</h3>
+                            <p class="mb-0">Overdue</p>
+                            <small class="text-light">Past due date</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-exclamation-triangle fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card shadow border-0 h-100" style="background: linear-gradient(135deg, #17a2b8 0%, #6c757d 50%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="fw-bold mb-0">{{ total_students_with_fees|default:0 }}</h3>
+                            <p class="mb-0">Students</p>
+                            <small class="text-light">With fee records</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-users fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Fee Records -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header" style="background-color: #343a40; color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-receipt me-2"></i>Recent Fee Records
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead style="background-color: #f8f9fa;">
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Payment Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for fee in fees %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div style="background-color: #495057;" class="rounded-circle me-2 d-flex align-items-center justify-content-center" 
+                                                 style="width: 35px; height: 35px;">
+                                                <i class="fas fa-user text-white small"></i>
+                                            </div>
+                                            <a href="{% url 'student_detail' fee.student.pk %}" class="text-decoration-none">
+                                                {{ fee.student.first_name }} {{ fee.student.last_name }}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-success">PKR {{ fee.amount }}</td>
+                                    <td>{{ fee.due_date|date:"M d, Y" }}</td>
+                                    <td>
+                                        {% if fee.status == 'paid' %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check me-1"></i>Paid
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-clock me-1"></i>Unpaid
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if fee.payment_date %}
+                                            {{ fee.payment_date|date:"M d, Y" }}
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="{% url 'fee_detail' fee.pk %}" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="{% url 'fee_update' fee.pk %}" class="btn btn-sm btn-outline-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            {% if fee.status == 'unpaid' %}
+                                            <a href="{% url 'fee_mark_paid' fee.pk %}" class="btn btn-sm btn-outline-success" 
+                                               onclick="return confirm('Are you sure you want to mark this fee as paid?')">
+                                                <i class="fas fa-check"></i>
+                                            </a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        <i class="fas fa-receipt fa-2x mb-2"></i>
+                                        <p>No fee records found</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

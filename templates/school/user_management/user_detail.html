@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+{% block title %}{{ user_obj.get_full_name|default:user_obj.username }} - User Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header py-3" style="background: linear-gradient(135deg, #2c3e50 0%, #495057 100%);">
+            <div class="d-flex justify-content-between align-items-center text-white">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-user fa-2x me-3"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold">{{ user_obj.get_full_name|default:user_obj.username }}</h4>
+                        <small class="text-light">User Details & Role Management</small>
+                    </div>
+                </div>
+                <div>
+                    <a href="{% url 'edit_user' user_obj.pk %}" class="btn btn-warning me-2">
+                        <i class="fas fa-edit me-2"></i>Edit User
+                    </a>
+                    <a href="{% url 'user_list' %}" class="btn btn-light">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Users
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- User Information -->
+        <div class="col-md-8">
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>User Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Username:</strong> {{ user_obj.username }}<br>
+                            <strong>Email:</strong> {{ user_obj.email }}<br>
+                            <strong>First Name:</strong> {{ user_obj.first_name|default:"Not provided" }}<br>
+                            <strong>Last Name:</strong> {{ user_obj.last_name|default:"Not provided" }}<br>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Date Joined:</strong> {{ user_obj.date_joined|date:"M d, Y H:i" }}<br>
+                            <strong>Last Login:</strong> {{ user_obj.last_login|date:"M d, Y H:i"|default:"Never" }}<br>
+                            <strong>Active Status:</strong> 
+                            {% if user_obj.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                            {% endif %}<br>
+                            <strong>Staff Status:</strong> 
+                            {% if user_obj.is_staff %}
+                                <span class="badge bg-info">Staff</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Regular User</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Information -->
+            {% if user_obj.profile %}
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-user-circle me-2"></i>Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Role:</strong> 
+                            <span class="badge bg-primary">{{ user_obj.profile.get_role_display }}</span><br>
+                            <strong>Status:</strong> 
+                            <span class="badge bg-{% if user_obj.profile.status == 'active' %}success{% elif user_obj.profile.status == 'pending' %}warning{% else %}secondary{% endif %}">
+                                {{ user_obj.profile.get_status_display }}
+                            </span><br>
+                            <strong>Phone:</strong> {{ user_obj.profile.phone|default:"Not provided" }}<br>
+                            <strong>Employee ID:</strong> {{ user_obj.profile.employee_id|default:"Not assigned" }}<br>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Department:</strong> {{ user_obj.profile.department|default:"Not specified" }}<br>
+                            <strong>Date of Birth:</strong> {{ user_obj.profile.date_of_birth|date:"M d, Y"|default:"Not provided" }}<br>
+                            <strong>Hire Date:</strong> {{ user_obj.profile.hire_date|date:"M d, Y"|default:"Not specified" }}<br>
+                        </div>
+                    </div>
+                    {% if user_obj.profile.address %}
+                    <div class="mt-3">
+                        <strong>Address:</strong><br>
+                        <p class="text-muted">{{ user_obj.profile.address }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Permissions -->
+            {% if user_obj.profile %}
+            <div class="card shadow border-0">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-key me-2"></i>Permissions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" disabled {% if user_obj.profile.can_manage_students %}checked{% endif %}>
+                                <label class="form-check-label">Manage Students</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" disabled {% if user_obj.profile.can_manage_teachers %}checked{% endif %}>
+                                <label class="form-check-label">Manage Teachers</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" disabled {% if user_obj.profile.can_manage_courses %}checked{% endif %}>
+                                <label class="form-check-label">Manage Courses</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" disabled {% if user_obj.profile.can_view_reports %}checked{% endif %}>
+                                <label class="form-check-label">View Reports</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" disabled {% if user_obj.profile.can_manage_fees %}checked{% endif %}>
+                                <label class="form-check-label">Manage Fees</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" disabled {% if user_obj.profile.can_manage_exams %}checked{% endif %}>
+                                <label class="form-check-label">Manage Exams</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Role Management Sidebar -->
+        <div class="col-md-4">
+            <!-- Quick Actions -->
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-{% if user_obj.is_active %}danger{% else %}success{% endif %} toggle-status" 
+                                data-user-id="{{ user_obj.pk }}">
+                            <i class="fas fa-{% if user_obj.is_active %}ban{% else %}check{% endif %} me-2"></i>
+                            {% if user_obj.is_active %}Deactivate{% else %}Activate{% endif %} User
+                        </button>
+                        
+                        {% if user_obj.profile %}
+                        <a href="{% url 'reset_user_password' user_obj.pk %}" class="btn btn-warning w-100">
+                            <i class="fas fa-key me-2"></i>Reset Password
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assigned Roles -->
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-users-cog me-2"></i>Assigned Roles</h5>
+                </div>
+                <div class="card-body">
+                    {% if user_roles %}
+                        {% for user_role in user_roles %}
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success">{{ user_role.role.name }}</span>
+                            <a href="{% url 'remove_role' user_obj.pk user_role.role.pk %}" 
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Remove this role?')">
+                                <i class="fas fa-times"></i>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No additional roles assigned</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Assign New Role -->
+            <div class="card shadow border-0">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Assign Role</h5>
+                </div>
+                <div class="card-body">
+                    {% if available_roles %}
+                    <form method="post" id="assignRoleForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <select class="form-select" name="role_id" required>
+                                <option value="">Select a role to assign</option>
+                                {% for role in available_roles %}
+                                <option value="{{ role.pk }}">{{ role.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary w-100" onclick="assignRole()">
+                            <i class="fas fa-plus me-2"></i>Assign Role
+                        </button>
+                    </form>
+                    {% else %}
+                    <p class="text-muted">No roles available to assign</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+function assignRole() {
+    const form = document.getElementById('assignRoleForm');
+    const roleId = form.role_id.value;
+    
+    if (!roleId) {
+        alert('Please select a role to assign');
+        return;
+    }
+    
+    if (confirm('Are you sure you want to assign this role?')) {
+        window.location.href = `{% url 'assign_role' user_obj.pk 0 %}`.replace('0', roleId);
+    }
+}
+
+// Status toggle functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleButton = document.querySelector('.toggle-status');
+    if (toggleButton) {
+        toggleButton.addEventListener('click', function() {
+            const userId = this.dataset.userId;
+            const isCurrentlyActive = this.classList.contains('btn-danger');
+            
+            if (confirm(`Are you sure you want to ${isCurrentlyActive ? 'deactivate' : 'activate'} this user?`)) {
+                fetch(`/users/${userId}/toggle-status/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Error updating user status');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error updating user status');
+                });
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

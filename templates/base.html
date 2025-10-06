@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}School Management System{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMzE5LjQgMzIwLjZMMjI0IDQxNi4zbC05NS40LTk1LjdsLTEyLjEgMTIuMWMtNDEuMyA0MS4zLTEwNCA0My45LTEyOC4zIDEwLjcgMTcuNCAyNi44IDM5LjUgNDcuOSA2Ni41IDYyLjRDNzAuMiA0MjYuMSA5OS40IDQzNCAxMzIgNDM0aDE4NGMzMi42IDAgNjEuOC03LjkgNzguNC0yOC4yIDI3LTE0LjUgNDkuMS0zNS42IDY2LjUtNjIuNC0yNC4zIDMzLjItODcgMzAuNi0xMjguMy0xMC43TDMxOS40IDMyMC42ek0yMjQgMjU2QzM0MS4xIDI1NiA0MzIgMTY1LjEgNDMyIDQ4UzM0MS4xLTE2MCAyMjQtMTYwIDEyLTc2LjkgMTIgNDBTMTAyLjkgMjU2IDIyNCAyNTZ6Ii8+PC9zdmc+">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-dark: #2c3e50;
+            --secondary-dark: #495057;
+            --success-color: #28a745;
+            --warning-color: #fd7e14;
+            --danger-color: #dc3545;
+            --muted-color: #6c757d;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-1px);
+        }
+        
+        .dropdown-toggle::after {
+            margin-left: 0.5rem;
+        }
+        
+        /* Mobile navbar improvements */
+        @media (max-width: 991.98px) {
+            .navbar-brand {
+                font-size: 1.2rem;
+                flex-grow: 1;
+            }
+            
+            .navbar-toggler {
+                border: none;
+                padding: 0.25rem 0.5rem;
+                margin-left: auto;
+            }
+            
+            .navbar-toggler:focus {
+                box-shadow: none;
+            }
+            
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+                padding: 1rem;
+                margin-top: 0;
+                border-radius: 0 0 8px 8px;
+            }
+            
+            .navbar-nav {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .nav-item {
+                margin: 0.25rem 0;
+                width: 100%;
+            }
+            
+            .nav-link {
+                padding: 0.75rem 1rem;
+                border-radius: 5px;
+                transition: all 0.3s ease;
+            }
+            
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.1);
+                transform: none;
+            }
+            
+            .dropdown-menu {
+                position: static !important;
+                transform: none !important;
+                box-shadow: none;
+                border: none;
+                background: rgba(255, 255, 255, 0.1);
+                margin-top: 0.5rem;
+                border-radius: 5px;
+            }
+            
+            .dropdown-item {
+                color: rgba(255, 255, 255, 0.8) !important;
+                padding: 0.5rem 1rem;
+                border-radius: 3px;
+                margin: 0.1rem 0;
+            }
+            
+            .dropdown-item:hover {
+                background: rgba(255, 255, 255, 0.15);
+                color: white !important;
+            }
+            
+            /* User dropdown in mobile */
+            .navbar-nav.ms-auto {
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding-top: 1rem;
+                margin-top: 1rem;
+            }
+        }
+        
+        /* Ensure navbar container positioning */
+        .navbar {
+            position: relative;
+        }
+        
+        /* Container adjustments for mobile */
+        .container-fluid {
+            position: relative;
+        }
+        
+        .main-content {
+            min-height: calc(100vh - 76px);
+            padding-top: 2rem;
+        }
+        
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 1rem 0;
+            margin-top: auto;
+        }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'home' %}">
+          <i class="fas fa-graduation-cap me-2"></i>
+          <span class="d-none d-sm-inline">School Management System</span>
+          <span class="d-inline d-sm-none">SMS</span>
+        </a>
+        
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'home' %}">
+                <i class="fas fa-home me-1"></i>
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'student_list' %}">
+                <i class="fas fa-users me-1"></i>
+                Students
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'teacher_list' %}">
+                <i class="fas fa-chalkboard-teacher me-1"></i>
+                Teachers
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'course_list' %}">
+                <i class="fas fa-book me-1"></i>
+                Courses
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'exam_list' %}">
+                <i class="fas fa-clipboard-list me-1"></i>
+                Exams
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'fee_list' %}">
+                <i class="fas fa-receipt me-1"></i>
+                Fees
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'guardian_list' %}">
+                <i class="fas fa-user-friends me-1"></i>
+                Guardians
+              </a>
+            </li>
+            {% if user.is_authenticated %}
+              {% if user.is_superuser %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'user_list' %}">
+                    <i class="fas fa-users-cog me-1"></i>
+                    User Management
+                  </a>
+                </li>
+              {% elif user.profile and user.profile.role == 'admin' %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'user_list' %}">
+                    <i class="fas fa-users-cog me-1"></i>
+                    User Management
+                  </a>
+                </li>
+              {% endif %}
+            {% endif %}
+          </ul>
+          
+          <ul class="navbar-nav">
+            {% if user.is_authenticated %}
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="fas fa-user me-1"></i>
+                  {{ user.get_full_name|default:user.username }}
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-edit me-2"></i>Profile</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                </ul>
+              </li>
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'login' %}">
+                  <i class="fas fa-sign-in-alt me-1"></i>
+                  Login
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      {% block content %}
+      <div class="container">
+        <h1>Welcome to School Management System</h1>
+      </div>
+      {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+      <div class="container text-center">
+        <div class="row">
+          <div class="col-12">
+            <p class="mb-0">
+              <i class="fas fa-graduation-cap me-2"></i>
+              School Management System © 2025. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Bootstrap 5 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

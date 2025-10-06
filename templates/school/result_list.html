@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Exam Results - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Page Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark fw-bold">
+                        <i class="fas fa-chart-line me-2" style="color: var(--primary-dark);"></i>
+                        Exam Results
+                    </h2>
+                    <p class="text-muted mb-0">Comprehensive overview of all exam results</p>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));">
+                        <div class="card-body text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-subtitle mb-1 opacity-75">Total Results</h6>
+                                    <h3 class="card-title mb-0 fw-bold">{{ total_results|default:0 }}</h3>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                                    <i class="fas fa-clipboard-list fa-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, var(--success-color), #20c997);">
+                        <div class="card-body text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-subtitle mb-1 opacity-75">Total Exams</h6>
+                                    <h3 class="card-title mb-0 fw-bold">{{ total_exams|default:0 }}</h3>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                                    <i class="fas fa-file-alt fa-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, var(--warning-color), #f39c12);">
+                        <div class="card-body text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-subtitle mb-1 opacity-75">Average Score</h6>
+                                    <h3 class="card-title mb-0 fw-bold">{{ average_marks|floatformat:1|default:"0.0" }}%</h3>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                                    <i class="fas fa-percentage fa-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #17a2b8, #138496);">
+                        <div class="card-body text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-subtitle mb-1 opacity-75">Highest Score</h6>
+                                    <h3 class="card-title mb-0 fw-bold">{{ highest_marks|default:0 }}%</h3>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                                    <i class="fas fa-trophy fa-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Table -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));">
+                    <h5 class="card-title text-white mb-0">
+                        <i class="fas fa-list me-2"></i>
+                        All Results
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if results %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th class="px-4 py-3 text-muted fw-semibold">
+                                            <i class="fas fa-user me-1"></i>Student
+                                        </th>
+                                        <th class="px-4 py-3 text-muted fw-semibold">
+                                            <i class="fas fa-file-alt me-1"></i>Exam
+                                        </th>
+                                        <th class="px-4 py-3 text-muted fw-semibold">
+                                            <i class="fas fa-book me-1"></i>Course
+                                        </th>
+                                        <th class="px-4 py-3 text-muted fw-semibold">
+                                            <i class="fas fa-percentage me-1"></i>Marks
+                                        </th>
+                                        <th class="px-4 py-3 text-muted fw-semibold">
+                                            <i class="fas fa-award me-1"></i>Grade
+                                        </th>
+                                        <th class="px-4 py-3 text-muted fw-semibold">
+                                            <i class="fas fa-calendar me-1"></i>Date
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for result in results %}
+                                    <tr class="border-bottom">
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                    <span class="text-white fw-bold">{{ result.student.first_name.0|upper }}{{ result.student.last_name.0|upper }}</span>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold text-dark">{{ result.student.first_name }} {{ result.student.last_name }}</div>
+                                                    <small class="text-muted">{{ result.student.email }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <div class="fw-semibold text-dark">{{ result.exam.name }}</div>
+                                            <small class="text-muted">Exam</small>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <span class="badge text-white px-3 py-2" style="background: var(--secondary-dark);">{{ result.exam.Course.title }}</span>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <div class="fw-bold text-dark">{{ result.marks_obtained }}/{{ result.total_marks }}</div>
+                                            <div class="progress mt-1" style="height: 6px;">
+                                                <div class="progress-bar {{ result.get_progress_color }}" style="width: {{ result.get_percentage }}%"></div>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            {% with grade=result.get_calculated_grade %}
+                                                {% if grade == 'A+' %}
+                                                    <span class="badge bg-success px-3 py-2">A+</span>
+                                                {% elif grade == 'A' %}
+                                                    <span class="badge bg-success px-3 py-2">A</span>
+                                                {% elif grade == 'B+' %}
+                                                    <span class="badge bg-warning px-3 py-2">B+</span>
+                                                {% elif grade == 'B' %}
+                                                    <span class="badge bg-warning px-3 py-2">B</span>
+                                                {% elif grade == 'C' %}
+                                                    <span class="badge bg-danger px-3 py-2">C</span>
+                                                {% else %}
+                                                    <span class="badge bg-dark px-3 py-2">F</span>
+                                                {% endif %}
+                                            {% endwith %}
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <div class="text-dark">{{ result.exam.date|date:"M d, Y" }}</div>
+                                            <small class="text-muted">{{ result.exam.date|timesince }} ago</small>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <div class="mb-3">
+                                <i class="fas fa-chart-line fa-3x text-muted"></i>
+                            </div>
+                            <h5 class="text-muted">No Results Found</h5>
+                            <p class="text-muted mb-4">No exam results have been recorded yet.</p>
+                            <a href="{% url 'exam_list' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-file-alt me-2"></i>View Exams
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .table th {
+        border-bottom: 2px solid var(--primary-dark);
+    }
+    
+    .table tbody tr:hover {
+        background-color: rgba(44, 62, 80, 0.05);
+    }
+</style>
+{% endblock %}
