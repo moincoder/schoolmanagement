@@ -1,0 +1,68 @@
+# Django School Management System Requirements
+
+# Core Django Framework
+Django>=5.2.4,<5.3.0
+
+# PDF Generation for Reports and Documents
+reportlab>=4.0.4
+
+# Image Processing (for student/teacher photos) 
+Pillow>=10.0.0
+
+# HTTP Requests (for testing and external API calls)
+requests>=2.31.0
+
+# Database Drivers (uncomment as needed)
+# PostgreSQL support
+# psycopg2-binary>=2.9.7
+
+# MySQL support  
+# mysqlclient>=2.2.0
+
+# Web Server for Production
+# gunicorn>=21.2.0
+
+# Environment Variables Management
+# python-dotenv>=1.0.0
+
+# Static Files Handling for Production
+# whitenoise>=6.5.0
+
+# Development and Testing Tools
+# django-debug-toolbar>=4.2.0
+# django-extensions>=3.2.0
+
+# Security and Production Readiness
+# django-cors-headers>=4.3.0
+# django-csp>=3.7
+
+# Additional utilities found in codebase:
+# - csv (built-in Python module)
+# - datetime, date, timedelta (built-in Python modules)
+# - json (built-in Python module)  
+# - os (built-in Python module)
+# - io (built-in Python module)
+# - decimal.Decimal (built-in Python module)
+
+# Django Built-in packages (included with Django):
+# - django.shortcuts
+# - django.views.generic (ListView, DetailView, CreateView, UpdateView, DeleteView)
+# - django.db.models (Q, Sum, Count, Avg)
+# - django.contrib.auth (logout, login, decorators, models, forms, views, mixins)
+# - django.contrib.messages
+# - django.http (Http404, HttpResponse, JsonResponse, HttpResponseServerError)
+# - django.core.paginator
+# - django.urls (reverse_lazy, reverse)
+# - django.utils (timezone, decorators)
+# - django.conf (settings)
+# - django.core.exceptions (ValidationError)
+
+# ReportLab Components Used:
+# - reportlab.pdfgen.canvas
+# - reportlab.lib.pagesizes (A4, letter)
+# - reportlab.lib.utils.ImageReader
+# - reportlab.lib.units.inch
+# - reportlab.lib.colors.HexColor
+# - reportlab.platypus (SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer)
+# - reportlab.lib.styles (getSampleStyleSheet, ParagraphStyle)
+# - reportlab.lib.enums (TA_CENTER, TA_LEFT, TA_RIGHT)
